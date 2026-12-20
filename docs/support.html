@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="ShiftPay 技术支持" data-title-en="ShiftPay Support">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftPay 技术支持</title>
+<style>
+  :root { --bg:#F5F0E4; --card:#FFFFFF; --line:rgba(27,43,41,.12);
+          --text:#1B2B29; --text2:#3D5350; --muted:rgba(95,115,111,.96); --accent:#0E7A6C; --soft:rgba(14,122,108,.11); }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(900px 520px at 90% -8%, rgba(14,122,108,.14), transparent 60%), var(--bg);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.78; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  .logo { width:46px; height:46px; border-radius:13px; overflow:hidden; flex:0 0 auto; box-shadow:0 10px 24px -12px rgba(8,79,71,.65); }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  h1 { font-size:34px; margin:0 0 6px; font-weight:800; }
+  .lead { color:var(--text2); font-size:15px; margin:0 0 20px; }
+  h2 { font-size:16.5px; margin:26px 0 6px; font-weight:800; color:var(--text); }
+  p, li { color:var(--text2); font-size:14.5px; margin:6px 0; }
+  ul { padding-left:20px; margin:8px 0; }
+  .qa { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:12px 0; }
+  .qa h2 { margin:0 0 6px; }
+  .note { font-size:13.5px; color:var(--text2); background:var(--soft); border-left:3px solid var(--accent);
+          padding:12px 14px; border-radius:0 12px 12px 0; margin:20px 0; }
+  a { color:var(--accent); font-weight:600; text-decoration:none; }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0E1615; --card:#162624; --line:rgba(243,239,227,.12);
+            --text:#F3EFE3; --text2:#CBD5D0; --muted:rgba(147,166,162,.95); --accent:#3FC9B5; --soft:rgba(63,201,181,.15); }
+    body { background:radial-gradient(900px 520px at 90% -8%, rgba(63,201,181,.16), transparent 60%), var(--bg); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="ShiftPay"></div>
+    <div class="brand">ShiftPay</div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <h1 data-zh="ShiftPay 技术支持" data-en="ShiftPay Support">ShiftPay 技术支持</h1>
+  <p class="lead" data-zh="遇到问题或有想法？先看看下面的常见问题；没有找到答案的话，直接发邮件给我们，通常会在 1–2 个工作日内回复。"
+     data-en="Stuck or have an idea? Check the quick answers below first; if it's not covered, just email us — we usually reply within 1–2 business days.">遇到问题或有想法？先看看下面的常见问题；没有找到答案的话，直接发邮件给我们，通常会在 1–2 个工作日内回复。</p>
+
+  <div class="qa">
+    <h2 data-zh="我的班次和工资数据存在哪里？换手机怎么办？" data-en="Where is my shift and pay data stored? What about a new phone?">我的班次和工资数据存在哪里？换手机怎么办？</h2>
+    <p data-zh="所有班次、工作、计时状态和设置都只保存在这台 iPhone 的本地存储里，不会上传到任何服务器。换手机时，可以用 iPhone 的 iCloud 备份或「快速开始」整机迁转移过去；也可以在「发薪」页导出 CSV 对账单或生成工资明细卡留档。"
+       data-en="All shifts, jobs, the running timer and settings are stored only in local storage on this iPhone and are never uploaded. When you change phones, migrate with an iCloud backup or Quick Start; you can also export a CSV statement or make a pay detail card on the Pay tab as a record.">所有班次、工作、计时状态和设置都只保存在这台 iPhone 的本地存储里，不会上传到任何服务器。换手机时，可以用 iPhone 的 iCloud 备份或「快速开始」整机迁转移过去；也可以在「发薪」页导出 CSV 对账单或生成工资明细卡留档。</p>
+  </div>
+
+  <div class="qa">
+    <h2 data-zh="工时与工资是怎么算的？" data-en="How are hours and pay calculated?">工时与工资是怎么算的？</h2>
+    <p data-zh="每班有效工时 =（下班时间 − 上班时间，跨午夜自动按次日算）− 无薪休息。基础薪资 = 有效工时 × 该工作时薪；加班费 = 基础薪资 ×（倍率 − 1），倍率可选 1.0x 正常 / 1.5x 加班 / 2.0x 节假日；税前合计 = 基础薪资 + 加班费 + 小费 / 补贴；预计到手 = 税前合计 − 税前合计 × 估算预扣税率（0–40% 可调）。发薪对账只是估算，实际以雇主发薪单为准。"
+       data-en="Paid hours per shift = (end − start, rolling past midnight automatically) − unpaid break. Base pay = paid hours × the job's hourly rate; overtime premium = base × (multiplier − 1), with 1.0x regular / 1.5x overtime / 2.0x holiday; gross = base + overtime premium + tips / allowance; estimated take-home = gross − gross × estimated tax rate (adjustable 0–40%). The recap is an estimate — your employer's payslip is the final word.">每班有效工时 =（下班时间 − 上班时间，跨午夜自动按次日算）− 无薪休息。基础薪资 = 有效工时 × 该工作时薪；加班费 = 基础薪资 ×（倍率 − 1），倍率可选 1.0x 正常 / 1.5x 加班 / 2.0x 节假日；税前合计 = 基础薪资 + 加班费 + 小费 / 补贴；预计到手 = 税前合计 − 税前合计 × 估算预扣税率（0–40% 可调）。发薪对账只是估算，实际以雇主发薪单为准。</p>
+  </div>
+
+  <div class="qa">
+    <h2 data-zh="打卡后关掉 App，计时会丢吗？" data-en="Will the timer be lost if I close the app after clocking in?">打卡后关掉 App，计时会丢吗？</h2>
+    <p data-zh="不会。上班打卡的时间、暂停午休的记录与当前状态都保存在本机，重新打开 App 会继续计时并显示已赚金额。如果中途忘了点「下班结算」，下次打开后点「下班结算」确认时间即可保存。"
+       data-en="No. The clock-in time, break records and current state are saved on this device, so reopening the app resumes the timer and earned amount. If you forgot to tap Clock out, just tap it next time and confirm the times.">不会。上班打卡的时间、暂停午休的记录与当前状态都保存在本机，重新打开 App 会继续计时并显示已赚金额。如果中途忘了点「下班结算」，下次打开后点「下班结算」确认时间即可保存。</p>
+  </div>
+
+  <div class="qa">
+    <h2 data-zh="ShiftPay Pro 是一次性收费吗？怎么恢复购买？" data-en="Is ShiftPay Pro a one-time purchase? How do I restore it?">ShiftPay Pro 是一次性收费吗？怎么恢复购买？</h2>
+    <p data-zh="是的，ShiftPay Pro 是 $0.99 的非消耗型内购，一次买断、终身可用、无订阅，支持家人共享。换设备或重装后，在付费墙点「恢复购买」即可（需要登录购买时用的同一个 Apple ID）。注意：预览版 Mini-App 里的「模拟解锁」不会带入正式版，正式版以 App Store 内购为准。"
+       data-en="Yes — ShiftPay Pro is a $0.99 non-consumable in-app purchase: one-time, lifetime, no subscription, with family sharing. On a new device or after reinstalling, tap Restore purchase on the paywall (sign in with the same Apple ID you bought with). The preview mini-app's simulated unlock does not carry into the release app; the App Store purchase is what counts.">是的，ShiftPay Pro 是 $0.99 的非消耗型内购，一次买断、终身可用、无订阅，支持家人共享。换设备或重装后，在付费墙点「恢复购买」即可（需要登录购买时用的同一个 Apple ID）。注意：预览版 Mini-App 里的「模拟解锁」不会带入正式版，正式版以 App Store 内购为准。</p>
+  </div>
+
+  <div class="qa">
+    <h2 data-zh="为什么免费版只显示 / 只能新增 1 份工作？" data-en="Why does the free plan keep only 1 job?">为什么免费版只显示 / 只能新增 1 份工作？</h2>
+    <p data-zh="免费版可以完整使用 1 份工作的打卡、补录、周 / 双周 / 月发薪统计与工资明细卡。需要同时管理全职、兼职、副业多份工作时，升级 ShiftPay Pro（$0.99 终身买断）即可新增无限份工作，并解锁按工作拆分薪资与 CSV 工资对账单导出。应用内置的 3 份示例工作与 5 条示例班次只是演示数据，可在「打卡 → 近期班次流水」一键清空。"
+       data-en="The free plan includes full clock-in, past-shift logging, weekly / biweekly / monthly pay stats and the pay detail card for 1 job. To manage several full-time, part-time or side jobs at once, upgrade to ShiftPay Pro ($0.99 lifetime) for unlimited jobs, by-job split and CSV statement export. The 3 sample jobs and 5 sample shifts built in are only demo data and can be cleared in one tap under Clock → Recent shifts.">免费版可以完整使用 1 份工作的打卡、补录、周 / 双周 / 月发薪统计与工资明细卡。需要同时管理全职、兼职、副业多份工作时，升级 ShiftPay Pro（$0.99 终身买断）即可新增无限份工作，并解锁按工作拆分薪资与 CSV 工资对账单导出。应用内置的 3 份示例工作与 5 条示例班次只是演示数据，可在「打卡 → 近期班次流水」一键清空。</p>
+  </div>
+
+  <div class="qa">
+    <h2 data-zh="导出的 CSV 在哪里？中文会乱码吗？" data-en="Where is the exported CSV? Will Chinese text be garbled?">导出的 CSV 在哪里？中文会乱码吗？</h2>
+    <p data-zh="在「发薪」页点「导出 CSV 对账单」，系统分享面板会弹出，可选择「存储到文件」、发微信或 AirDrop。CSV 使用 UTF-8 带 BOM 编码并加 \r\n 换行，用 Excel、Numbers 或 WPS 直接打开都不会乱码，里面包含每一班的明细和最后两行汇总。"
+       data-en="Tap Export CSV statement on the Pay tab and the system share sheet appears — choose Save to Files, Messages or AirDrop. The CSV is UTF-8 with BOM and CRLF line endings, so Excel, Numbers and WPS open it without garbled text; it contains every shift plus summary rows at the end.">在「发薪」页点「导出 CSV 对账单」，系统分享面板会弹出，可选择「存储到文件」、发微信或 AirDrop。CSV 使用 UTF-8 带 BOM 编码并加 \r\n 换行，用 Excel、Numbers 或 WPS 直接打开都不会乱码，里面包含每一班的明细和最后两行汇总。</p>
+  </div>
+
+  <div class="note" data-zh="还有问题或建议？欢迎发邮件到 gegesuiyuan@gmail.com，或在 X 上 @Qgg1688。"
+       data-en="Still stuck or have an idea? Email gegesuiyuan@gmail.com or reach out to @Qgg1688 on X.">还有问题或建议？欢迎发邮件到 gegesuiyuan@gmail.com，或在 X 上 @Qgg1688。</div>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · ShiftPay" data-en="© 2026 xiangqin cao · ShiftPay">© 2026 曹相勤 · ShiftPay</span> ·
+    <a href="index.html">ShiftPay</a> ·
+    <a href="privacy-policy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('shiftpay.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('shiftpay.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>

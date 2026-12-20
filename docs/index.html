@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="ShiftPay · 工时工资本" data-title-en="ShiftPay · timesheet &amp; paycheck">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftPay · 工时工资本</title>
+<meta name="description" content="ShiftPay 工时工资本：一键打卡记班，实时算本班已赚，自动计算加班倍率、小费与扣休，本周/双周/本月发薪对账，导出 UTF-8 BOM CSV 与 1080×1350 工资明细卡。纯本地离线，$0.99 一次买断。">
+<style>
+  :root { --bg:#F5F0E4; --card:#FFFFFF; --line:rgba(27,43,41,.12);
+          --text:#1B2B29; --text2:#3D5350; --muted:rgba(95,115,111,.96); --accent:#0E7A6C; --accent2:#0A5D53;
+          --soft:rgba(14,122,108,.11); --gold:#B07A12; --amber:#F2B441; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(900px 520px at 90% -8%, rgba(14,122,108,.14), transparent 60%),
+                    radial-gradient(720px 460px at -10% 88%, rgba(242,180,65,.14), transparent 65%), var(--bg);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.72; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+  .logo { width:52px; height:52px; border-radius:14px; overflow:hidden; flex:0 0 auto;
+          box-shadow:0 12px 28px -12px rgba(8,79,71,.65); }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:var(--soft); border:1px solid rgba(14,122,108,.30); border-radius:999px;
+           padding:3px 12px; margin-bottom:16px; }
+  h1 { font-size:46px; line-height:1.1; margin:0 0 10px; letter-spacing:.2px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--text2); font-size:16.5px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(27,43,41,.08);
+                   font-size:14.5px; color:var(--text2); }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--accent); opacity:.85; }
+  ul.features li b { color:var(--text); font-weight:700; }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(14,122,108,.55); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:520px) { h1 { font-size:38px; } .tiles { grid-template-columns:1fr; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0E1615; --card:#162624; --line:rgba(243,239,227,.12);
+            --text:#F3EFE3; --text2:#CBD5D0; --muted:rgba(147,166,162,.95); --accent:#3FC9B5; --accent2:#6FE0CF;
+            --soft:rgba(63,201,181,.15); --gold:#F2B84B; }
+    body { background:radial-gradient(900px 520px at 90% -8%, rgba(63,201,181,.16), transparent 60%),
+                      radial-gradient(720px 460px at -10% 88%, rgba(242,180,65,.10), transparent 65%), var(--bg); }
+    ul.features li { border-bottom-color:rgba(243,239,227,.08); }
+    .badge { border-color:rgba(63,201,181,.36); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="ShiftPay"></div>
+    <div>
+      <div class="brand">ShiftPay</div>
+      <div class="sub-brand" data-zh="工时工资本 · 纯本地离线" data-en="Timesheet &amp; paycheck · on-device">工时工资本 · 纯本地离线</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传" data-en="iOS 17+ · $0.99 one-time · no subscription · no ads · no uploads">iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传</span>
+
+  <h1>Shift<span>Pay</span></h1>
+  <p class="lead" data-zh="一键打卡记班，实时看到本班已经赚了多少；加班倍率、小费与无薪休息自动算清；发薪日按本周 / 双周 / 本月出小票，导出 CSV 对账单和工资明细卡。全部在 iPhone 本机离线完成。"
+     data-en="Clock in with one tap and watch what this shift has earned so far; overtime, tips and unpaid breaks are calculated for you; on payday get a weekly / biweekly / monthly payslip, export a CSV statement and a pay detail card. Everything runs on your iPhone, fully offline.">一键打卡记班，实时看到本班已经赚了多少；加班倍率、小费与无薪休息自动算清；发薪日按本周 / 双周 / 本月出小票，导出 CSV 对账单和工资明细卡。全部在 iPhone 本机离线完成。</p>
+
+  <div class="tiles">
+    <div class="tile"><b>实时</b><span data-zh="在岗计时 · 本班已赚每秒刷新" data-en="live timer · earned refreshes every second">在岗计时 · 本班已赚每秒刷新</span></div>
+    <div class="tile"><b>4 步</b><span data-zh="打卡 · 暂停午休 · 下班结算 · 补录一班" data-en="clock in · break · clock out · log past shift">打卡 · 暂停午休 · 下班结算 · 补录一班</span></div>
+    <div class="tile"><b>$0.99</b><span data-zh="一次买断 · 终身可用 · 支持家人共享" data-en="one-time · keep forever · family sharing">一次买断 · 终身可用 · 支持家人共享</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>打卡记班</b>：选好工作一键「上班打卡」，大号计时器与「本班已赚」实时刷新；中途可以「暂停午休 / 继续工作」，无薪休息自动扣减；下班时弹出结算单，确认日期、起止时间、扣休、倍率、小费与备注后保存入流水。计时状态随时保存，关掉 App 再回来也不会丢。"
+        data-en="<b>Clock in &amp; log shifts</b>: pick a job and tap Clock in — a big timer and “Earned this shift” refresh live. Pause for a break and resume later; unpaid breaks are deducted automatically. On clock out a settle sheet lets you confirm date, start/end, break, multiplier, tips and note, then saves the shift. The running timer is persisted, so closing the app never loses it."><b>打卡记班</b>：选好工作一键「上班打卡」，大号计时器与「本班已赚」实时刷新；中途可以「暂停午休 / 继续工作」，无薪休息自动扣减；下班时弹出结算单，确认日期、起止时间、扣休、倍率、小费与备注后保存入流水。计时状态随时保存，关掉 App 再回来也不会丢。</li>
+    <li data-zh="<b>补录一班</b>：忘了打卡就手动记一笔——日期、工作、上下班时间、无薪休息（0 / 30 / 45 / 60 分钟）、加班倍率（1.0x / 1.5x / 2.0x）、小费 / 补贴与备注，实时算出工时与合计。"
+        data-en="<b>Add a past shift</b>: forgot to clock in? Log it by hand — date, job, start/end, unpaid break (0 / 30 / 45 / 60 min), overtime rate (1.0x / 1.5x / 2.0x), tips / allowance and note, with hours and total calculated live."><b>补录一班</b>：忘了打卡就手动记一笔——日期、工作、上下班时间、无薪休息（0 / 30 / 45 / 60 分钟）、加班倍率（1.0x / 1.5x / 2.0x）、小费 / 补贴与备注，实时算出工时与合计。</li>
+    <li data-zh="<b>近期班次流水</b>：按日期倒序列出每一班，标出加班 / 节假日倍率、示例与备注；点任意一条即可编辑或删除。内置 5 条多工种示例班次，可一键清空或重置。"
+        data-en="<b>Recent shifts</b>: every shift newest first, with overtime / holiday badges, sample tags and notes; tap any row to edit or delete. Five multi-job sample shifts are built in and can be cleared or restored in one tap."><b>近期班次流水</b>：按日期倒序列出每一班，标出加班 / 节假日倍率、示例与备注；点任意一条即可编辑或删除。内置 5 条多工种示例班次，可一键清空或重置。</li>
+    <li data-zh="<b>发薪对账</b>：本周 / 双周 / 本月一键切换，可前后翻看上一期；发薪小票大卡展示预计到手实发、税前合计、总工时 / 正常 / 加班倍率工时、基础薪资、加班费、小费 / 补贴与 0–40% 可调的估算预扣税率。"
+        data-en="<b>Paycheck recap</b>: switch between week / biweek / month and step to previous periods; the payslip card shows estimated take-home pay, gross, total / regular / overtime-premium hours, base pay, overtime premium, tips / allowance and an adjustable 0–40% estimated tax rate."><b>发薪对账</b>：本周 / 双周 / 本月一键切换，可前后翻看上一期；发薪小票大卡展示预计到手实发、税前合计、总工时 / 正常 / 加班倍率工时、基础薪资、加班费、小费 / 补贴与 0–40% 可调的估算预扣税率。</li>
+    <li data-zh="<b>导出与分享</b>：一键导出带 BOM 的 UTF-8 CSV 工资对账单（每班明细 + 汇总，Excel / Numbers 直接打开不乱码），或生成 1080×1350 的工资明细长图，发薪日存档或分享给同事。"
+        data-en="<b>Export &amp; share</b>: export a UTF-8 CSV statement with BOM (every shift plus a summary — opens cleanly in Excel / Numbers), or generate a 1080×1350 pay detail image to keep or share on payday."><b>导出与分享</b>：一键导出带 BOM 的 UTF-8 CSV 工资对账单（每班明细 + 汇总，Excel / Numbers 直接打开不乱码），或生成 1080×1350 的工资明细长图，发薪日存档或分享给同事。</li>
+    <li data-zh="<b>免费版与 ShiftPay Pro</b>：免费版可记 1 份工作并完整使用实时打卡、补录班次、本周 / 双周 / 本月发薪统计与工资明细卡。$0.99 一次买断的 ShiftPay Pro（终身可用、支持家人共享）解锁无限份兼职 / 副业管理、按工作拆分薪资，以及 CSV 工资对账单导出。"
+        data-en="<b>Free plan &amp; ShiftPay Pro</b>: the free plan keeps 1 job with full live clock-in, past-shift logging, weekly / biweekly / monthly pay stats and the pay detail card. ShiftPay Pro — $0.99 once, keep forever, family sharing supported — unlocks unlimited jobs, by-job split and CSV statement export."><b>免费版与 ShiftPay Pro</b>：免费版可记 1 份工作并完整使用实时打卡、补录班次、本周 / 双周 / 本月发薪统计与工资明细卡。$0.99 一次买断的 ShiftPay Pro（终身可用、支持家人共享）解锁无限份兼职 / 副业管理、按工作拆分薪资，以及 CSV 工资对账单导出。</li>
+    <li data-zh="<b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 ShiftPay 打分」直达 App Store 评分。"
+        data-en="<b>The usual six</b>: day / night / follow-system toggle; instant Simplified Chinese and English switching; a permanent 𝕏 @Qgg1688 link; the feedback mailbox gegesuiyuan@gmail.com; purely voluntary sharing (nothing is locked behind it); and “Rate us” in Settings opening the native App Store review prompt."><b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 ShiftPay 打分」直达 App Store 评分。</li>
+  </ul>
+
+  <div class="note" data-zh="隐私说清楚：班次、工作、计时状态与设置只保存在这台 iPhone 的本地存储，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。"
+       data-en="Privacy, plainly: your shifts, jobs, running timer and settings stay in local storage on this iPhone and are never uploaded. No account, no server, no ads, no analytics SDK, and no data collected.">隐私说清楚：班次、工作、计时状态与设置只保存在这台 iPhone 的本地存储，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。</div>
+
+  <h2 data-zh="隐私与离线" data-en="Privacy &amp; offline">隐私与离线</h2>
+  <ul class="features">
+    <li data-zh="<b>零网络请求</b>：全工程没有任何联网业务代码，开着飞行模式也能使用全部功能（App Store 购买与恢复购买由系统 StoreKit 处理）。"
+        data-en="<b>Zero network calls</b>: there is no networking code in the app; every feature works in airplane mode (App Store purchase and restore are handled by StoreKit)."><b>零网络请求</b>：全工程没有任何联网业务代码，开着飞行模式也能使用全部功能（App Store 购买与恢复购买由系统 StoreKit 处理）。</li>
+    <li data-zh="<b>不申请敏感权限</b>：没有定位、相机、麦克风、通讯录、相册权限；导出 CSV 与工资明细卡用系统分享面板，由你决定发到哪里。"
+        data-en="<b>No sensitive permissions</b>: no location, camera, microphone, contacts or photo library access; CSV and pay-card exports use the system share sheet so you decide where they go."><b>不申请敏感权限</b>：没有定位、相机、麦克风、通讯录、相册权限；导出 CSV 与工资明细卡用系统分享面板，由你决定发到哪里。</li>
+    <li data-zh="<b>数据只在本机</b>：班次、工作、计时与外观 / 语言 / 货币 / 税率等设置都保存在本机 UserDefaults；删除 App 即可全部清除。"
+        data-en="<b>Data stays on-device</b>: shifts, jobs, the running timer and preferences (appearance, language, currency, tax rate) are stored in local UserDefaults; deleting the app removes everything."><b>数据只在本机</b>：班次、工作、计时与外观 / 语言 / 货币 / 税率等设置都保存在本机 UserDefaults；删除 App 即可全部清除。</li>
+  </ul>
+
+  <h2 data-zh="了解更多" data-en="Learn more">了解更多</h2>
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="ShiftPay 收集（以及完全不收集）哪些数据" data-en="What ShiftPay does — and does not — collect">ShiftPay 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题与联系邮箱" data-en="FAQ and contact email">常见问题与联系邮箱</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong data-zh="作者 𝕏 @Qgg1688" data-en="Maker on X · @Qgg1688">作者 𝕏 @Qgg1688</strong>
+    <span data-zh="新应用与更新首发在 X" data-en="New apps and updates first on X">新应用与更新首发在 X</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · ShiftPay" data-en="© 2026 xiangqin cao · ShiftPay">© 2026 曹相勤 · ShiftPay</span> ·
+    <a href="privacy-policy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a> ·
+    <a href="support.html" data-zh="技术支持" data-en="Support">技术支持</a> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('shiftpay.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('shiftpay.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
