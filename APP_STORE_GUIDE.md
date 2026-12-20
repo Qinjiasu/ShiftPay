@@ -10,7 +10,7 @@
 | 版本 | `1.0.0`（version id `17679f14-026e-42d1-8b8a-da679efb8c0e`，zh-Hans verLoc `18b505fe-df1e-43e0-ac7b-c8296e5efead`，`PREPARE_FOR_SUBMISSION`） |
 | 内购 | `com.qgg.shiftpay.pro.lifetime`（IAP ID `6849875860`，NON_CONSUMABLE，familySharable=true，`$0.99`，175 地区，zh-Hans「ShiftPay Pro 终身版」+ en-US「ShiftPay Pro Lifetime」，state `MISSING_METADATA` 只差审核截图） |
 | 描述文件 | `ShiftPay AppStore`（`IOS_APP_STORE`，ID `S9YSB5V7GR`，UUID `9446a1d7-8e6d-4976-a275-d0116cf1256d`，ACTIVE）→ `downloads/profiles/shiftpay.mobileprovision`（12,103 B） |
-| 构建 | **`1.0.0 (461)`**（待云端编译） |
+| 构建 | **`1.0.0 (461)`**（build id `f6d5abd7-b617-4014-b7f2-44babbd74ffb`，`VALID`，`usesNonExemptEncryption=false`，Actions run `50645007759` attempt 2，Delivery UUID 同） |
 | 价格 / 地区 | App 免费（$0.00，175/175 地区可用）；Pro 为 `$0.99` 非消耗型内购 |
 | 分类 / 分级 / 权利 | FINANCE（主）+ PRODUCTIVITY（次）；4+；`DOES_NOT_USE_THIRD_PARTY_CONTENT` |
 | App Privacy | Data Not Collected（已 Publish） |
@@ -20,7 +20,9 @@
 
 ## 流水线记录
 - ValuesCalc commit `459bb0a`（`[skip ci]`）：签名包加入 `profiles/ShiftPay_AppStore.mobileprovision`（共 17 份描述文件），`release_all.sh` 加入 `ShiftPay → com.qgg.shiftpay`、`ALL_APPS` 加 ShiftPay，并固定 `APPS.txt=ShiftPay` 时构建号 `461`。
-- 待办：推 `Qinjiasu/ShiftPay` main + gh-pages → 触发 `APPS.txt=ShiftPay` 云端编译 `1.0.0 (461)` → 复位 APPS.txt → TestFlight `VALID` 后建 Internal Testers 组并邀 `suiyuangege@139.com`。
+- `5b093bc` 触发构建 run `50645007759`：attempt 1 因 `CSVExporter.makeCSV` 调用 `@MainActor` 方法报 1 处错 → 加 `@MainActor`（ShiftPay main `3ca5757`）后 rerun 成功（`UPLOAD SUCCEEDED with no errors, 1 warning`）；`d558554`（`[skip ci]`）复位 `APPS.txt=ValuesCalc`。
+- TestFlight：Internal Testers 组 `d0d4e521-2e6f-41df-8ec4-90466003bd0f`（hasAccessToAllBuilds=true，组 builds 回读含 461 VALID）；tester `suiyuangege@139.com`（id `24421395-8672-4858-a845-365332009082`）`INVITED`；截图 `browser/shiftpay-testflight-461-2026-12-20-234531.png`。
+- GitHub：`Qinjiasu/ShiftPay` main `3ca5757`，gh-pages `853374a`，Pages 四资源均 HTTP 200。
 
 ## 送审前还差
 1. 用户真机实测 TestFlight `1.0.0 (461)` 并交回 2–3 张截图（打卡在岗 / 发薪小票 / 多份工作或付费墙）。
