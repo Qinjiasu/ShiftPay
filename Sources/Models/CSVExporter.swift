@@ -9,6 +9,7 @@ enum CSVExporter {
         return v
     }
 
+    @MainActor
     static func makeCSV(_ result: (list: [Shift], summary: PaySummary), range: PeriodRange,
                         tax: Int, store: ShiftStore) -> String {
         let zh = L10n.isChinese
